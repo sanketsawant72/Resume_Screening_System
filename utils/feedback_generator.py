@@ -1,18 +1,16 @@
 def generate_feedback(score, missing_skills):
-    if score < 40:
-        level = "Your resume needs significant improvement."
-    elif score < 75:
-        level = "Your resume is average and can be improved."
+    if score >= 75:
+        feedback = "Excellent match! Your resume strongly aligns with the job requirements."
+        suggestions = ["Polish your resume format.", "Highlight key achievements with numbers."]
+    elif score >= 40:
+        feedback = "Decent match. A few skill gaps to address before applying."
+        suggestions = [
+            f"Learn or add '{skill}' to your resume." for skill in missing_skills[:3]
+        ]
     else:
-        level = "Your resume is strong and well-aligned."
+        feedback = "Low match. Focus on building the core skills for this role."
+        suggestions = [
+            f"Study and gain experience in '{skill}'." for skill in missing_skills[:5]
+        ]
 
-    suggestions = []
-
-    if missing_skills:
-        suggestions.append("Focus on learning the missing core technical skills.")
-
-    suggestions.append("Add 2–3 relevant projects to your resume.")
-    suggestions.append("Optimize resume keywords for ATS systems.")
-    suggestions.append("Include measurable achievements instead of descriptions.")
-
-    return level, suggestions
+    return feedback, suggestions
